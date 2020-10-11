@@ -27,7 +27,8 @@ Here the annif-projects/ directory is assumed to exist in home directory on host
 
 # Next a VM with ubuntu desktop in digital ocean
 followed the following instructions [How can i create a VM with ubuntu desktop in digital ocean?](https://www.digitalocean.com/community/questions/how-can-i-create-a-vm-with-ubuntu-desktop-in-digital-ocean) this was very helpful then I could use the desktop tools. 
-See also tutorial on [2.1. VirtualBox install ](https://www.youtube.com/watch?v=l1rtJ6AO0P0&list=PLa9kvrI3VLf5K-bjvVDaIWMi5CACGjPUM&index=2) which demonstrates using the desktop to create files using the editor. 
+
+<p>See also tutorial on [2.1. VirtualBox install ](https://www.youtube.com/watch?v=l1rtJ6AO0P0&list=PLa9kvrI3VLf5K-bjvVDaIWMi5CACGjPUM&index=2) which demonstrates using the desktop to create files using the editor. 
 
 # Remote desktop to login to server to create projects.cfg
 Windows 10, used remote desktop connection and completed filled in ip and password.
