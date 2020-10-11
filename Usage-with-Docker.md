@@ -29,7 +29,7 @@ Here the annif-projects/ directory is assumed to exist in home directory on host
 # Next a VM with ubuntu desktop in digital ocean
 followed the following instructions [How can i create a VM with ubuntu desktop in digital ocean?](https://www.digitalocean.com/community/questions/how-can-i-create-a-vm-with-ubuntu-desktop-in-digital-ocean) this was very helpful then I could use the desktop tools.
 
-#Remote desktop to login to server to create projects.cfg
+# Remote desktop to login to server to create projects.cfg
 Windows 10, used remote desktop connection and completed filled in ip and password.
 
 Specifically, the template configuration file projects.cfg.dist can be placed to ~/annif-projects/ in the host system with the name projects.cfg along the vocabulary and training data (e.g. Annif-corpora).
