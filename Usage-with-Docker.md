@@ -9,7 +9,8 @@ Login into your control panel / create droplet / marketplace find Docker Version
 
 "Installation" is very easy: The following command will download the Docker image for Annif from quay.io registry (if the image does not yet exist locally) and start the Bash shell in a container:
 
-docker run -it quay.io/natlibfi/annif bash 
+docker run -it quay.io/natlibfi/annif bash
+
 In the shell it is possible to run Annif Commands (here the -it option is for enabling interactive mode). The container can be exited with exit command. (Note that by default Docker image with the latest tag is used, which in case of Annif is build on the current master git branch; to use an image of a specific release, append the image name with a colon and the release version number, use e.g. quay.io/natlibfi/annif:0.42. The first release with Docker image is 0.42)
 
 However, the Annif image itself does not contain any vocabulary or training data. A directory containing these can be bind mounted from the host file system to the container using the syntax -v /absolute_path/on/host:/path/in/container after the docker run command. (Alternatively, it is possible to create and mount a named volume, which initially is empty, and get data into it by copying from host or fetching from internet, e.g. using wget in a running container to dowload Annif-corpora Git Hub page.
@@ -22,7 +23,14 @@ docker run \
     -v ~/annif-projects:/annif-projects \
     -u $(id -u):$(id -g) \
     -it quay.io/natlibfi/annif bash
+
 Here the annif-projects/ directory is assumed to exist in home directory on host (and it is mounted with the same name on the root of the container filesystem). From here on the post-installation steps for using Annif in Getting Started can be followed.
+
+# Next a VM with ubuntu desktop in digital ocean
+followed the following instructions [How can i create a VM with ubuntu desktop in digital ocean?](https://www.digitalocean.com/community/questions/how-can-i-create-a-vm-with-ubuntu-desktop-in-digital-ocean) this was very helpful then I could use the desktop tools.
+
+#Remote desktop to login to server to create projects.cfg
+Windows 10, used remote desktop connection and completed filled in ip and password.
 
 Specifically, the template configuration file projects.cfg.dist can be placed to ~/annif-projects/ in the host system with the name projects.cfg along the vocabulary and training data (e.g. Annif-corpora).
 
