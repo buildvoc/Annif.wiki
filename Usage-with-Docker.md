@@ -1,8 +1,11 @@
 # Install Docker
-To be able to use Docker in your system, you need to have installed Docker-engine. Step-by-step instructions for this for Windows 10, MacOS, and Linux distributions can be found in Docker documentation.
+To be able to use Docker in your system, you need to have installed Docker-engine. 
 
-# Running Annif in Docker container
-These instructions have been written for Linux use, but most of them should work also when using Windows or MacOS. Windows and MacOS users should make sure the available memory for Docker is at least 8 GB (click the whale icon in the notification area, and select Settings -> Advanced). In Windows you should use a Command Prompt or PowerShell terminal window for entering the commands.
+# Running Annif in Docker container on digitalocean server
+This example uses digitalocean one click app details can be found [DigitalOcean Marketplace 1-Click App](https://marketplace.digitalocean.com/apps/docker)
+
+Login into your control panel / create droplet / marketplace find Docker Version 19.03.12OS Ubuntu 20.04
+![](https://images.app.goo.gl/ZsWwQMUptKbapKtU8)
 
 "Installation" is very easy: The following command will download the Docker image for Annif from quay.io registry (if the image does not yet exist locally) and start the Bash shell in a container:
 
