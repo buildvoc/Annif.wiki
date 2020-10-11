@@ -28,9 +28,11 @@ Here the annif-projects/ directory is assumed to exist in home directory on host
 # Next a VM with ubuntu desktop in digital ocean
 followed the following instructions [How can i create a VM with ubuntu desktop in digital ocean?](https://www.digitalocean.com/community/questions/how-can-i-create-a-vm-with-ubuntu-desktop-in-digital-ocean) this was very helpful then I could use the desktop tools. 
 
-<p>See also tutorial on [2.1. VirtualBox install ](https://www.youtube.com/watch?v=l1rtJ6AO0P0&list=PLa9kvrI3VLf5K-bjvVDaIWMi5CACGjPUM&index=2) which demonstrates using the desktop to create files using the editor. 
+See also tutorial on [2.1. VirtualBox install ](https://www.youtube.com/watch?v=l1rtJ6AO0P0&list=PLa9kvrI3VLf5K-bjvVDaIWMi5CACGjPUM&index=2) 
+which demonstrates using the desktop to create files using the editor. 
+![](https://github.com/NatLibFi/Annif-tutorial/raw/master/img/annif-install-docker-slides-1.png)
 
-# Remote desktop to login to server to create projects.cfg
+## Remote desktop to login to server to create projects.cfg
 Windows 10, used remote desktop connection and completed filled in ip and password.
 
 Specifically, the template configuration file projects.cfg.dist can be placed to ~/annif-projects/ in the host system with the name projects.cfg along the vocabulary and training data (e.g. Annif-corpora).
@@ -39,36 +41,9 @@ Note that any data should not be stored in other locations in the container but 
 
 If the web UI started by annif run is used from within the container, also the option --network="host" needs to be included in the docker run command.
 
-# Using Annif with Gunicorn, NGINX, and Maui backend
-Different containerized services can be conveniently linked together by using docker-compose. The instructions to set up the services are in docker-compose.yml, which in this case instructs docker to start separate containers for
+# Verify that you can run Annif
 
-bash shell to run Annif commands
-Gunicorn server running Annif Web UI
-NGINX proxy server
-Maui Server to access Maui backend
-To start these services, while in a directory where the docker-compose.yml is (download the file or whole Annif repository), run
+Once you have installed Annif and have opened a command line terminal window, check that Annif runs using the command:
 
-ANNIF_PROJECTS=~/annif-projects MY_UID=$(id -u) MY_GID=$(id -g) docker-compose up
-Here the environment variables are needed for mounting the directory for vocabulary and training data files and setting the user in the container the same as on the host. In Windows setting these variables should be omitted and the lines including MY_UID and MY_GID in docker-compose.yml removed, and there also the path of the directory to be mounted should be directly given in place of ${ANNIF_PROJECTS} (e.g. c:/users/example.user/annif/annif-projects/). Once the services have started, the Annif web UI is accessible at http://localhost/ run by NGINX (see this in case of problems for accessing localhost in Windows).
-
-To connect to the already running bash service for using Annif commands, run
-
-docker exec -it -u $(id -u):$(id -g) annif_bash_1 bash
-In the shell all the Annif commands can now be used, and the Maui backend can be used as instructed, with the exception that in the endpoint entries of projects.cfg file the localhost needs to be replaced with mauiserver (i.e. the full entry is then endpoint=http://mauiserver:8080/mauiserver/).
-
-The docker-compose.yml can be edited to remove unnecessary services, e.g. if if one only wants to use the Maui backend. Note that the mauiserver container can also be run withouth docker-compose.
-
-Note also that the docker run or docker-compose up commands do not automatically fetch a new version of an image, even if one is available in repository. To update to the most recent image or images, you must run docker pull IMAGE_NAME or docker-compose pull.
-
-Usage in more production-like environment
-The docker-compose command is mostly intended to be used for local development, not for production. For that more suitable approach is to run containers in swarm mode. The services for api.annif.org are run in swarm using this compose file, and the api-instances branch contains also other files for the API.
-
-Using Docker in Annif development
-It is possible to mount also the Annif source code into the container, which allows editing it in the host system with your favourite editor but running and testing it in the container. For running tests, while in the directory with the Annif source, use the following:
-
-docker run \
-    -v ~/annif-projects:/annif-projects \
-    -v $(pwd):/Annif \
-    -u $(id -u):$(id -g) \
-    -w /Annif
-    -it quay.io/natlibfi/annif pytest
+annif
+If you get a usage message, congratulations - you're up and running!
