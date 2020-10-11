@@ -5,7 +5,7 @@ To be able to use Docker in your system, you need to have installed Docker-engin
 This example uses digitalocean one click app details can be found [DigitalOcean Marketplace 1-Click App](https://marketplace.digitalocean.com/apps/docker)
 
 Login into your control panel / create droplet / marketplace find Docker Version 19.03.12OS Ubuntu 20.04
-![](https://images.app.goo.gl/ZsWwQMUptKbapKtU8)
+![](https://res.infoq.com/news/2019/03/digitalocean-partner-marketplace/en/resources/1Marketplace%20Apps-1552130755200.png)
 
 "Installation" is very easy: The following command will download the Docker image for Annif from quay.io registry (if the image does not yet exist locally) and start the Bash shell in a container:
 
