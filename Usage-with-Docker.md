@@ -11,7 +11,7 @@ Login into your control panel / create droplet / marketplace find Docker Version
 
 docker run -it quay.io/natlibfi/annif bash
 
-In the shell it is possible to run Annif Commands (here the -it option is for enabling interactive mode). The container can be exited with exit command. (Note that by default Docker image with the latest tag is used, which in case of Annif is build on the current master git branch; to use an image of a specific release, append the image name with a colon and the release version number, use e.g. quay.io/natlibfi/annif:0.42. The first release with Docker image is 0.42)
+In the shell it is possible to run Annif Commands see [Running Annif in Docker container national library wiki ](https://github.com/NatLibFi/Annif/wiki/Usage-with-Docker#running-annif-in-docker-container)
 
 However, the Annif image itself does not contain any vocabulary or training data. A directory containing these can be bind mounted from the host file system to the container using the syntax -v /absolute_path/on/host:/path/in/container after the docker run command. (Alternatively, it is possible to create and mount a named volume, which initially is empty, and get data into it by copying from host or fetching from internet, e.g. using wget in a running container to dowload Annif-corpora Git Hub page.
 
