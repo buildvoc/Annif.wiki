@@ -13,9 +13,8 @@ docker run -it quay.io/natlibfi/annif bash
 
 In the shell it is possible to run Annif Commands see [Running Annif in Docker container national library wiki ](https://github.com/NatLibFi/Annif/wiki/Usage-with-Docker#running-annif-in-docker-container)
 
-However, the Annif image itself does not contain any vocabulary or training data. A directory containing these can be bind mounted from the host file system to the container using the syntax -v /absolute_path/on/host:/path/in/container after the docker run command. (Alternatively, it is possible to create and mount a named volume, which initially is empty, and get data into it by copying from host or fetching from internet, e.g. using wget in a running container to dowload Annif-corpora Git Hub page.
-
-Also, the user in a docker container is by default not the same as on the host system and any file created in a container is not owned by the host user, and with bind mounts this can lead to problems with file permissions. Therefore it is best to make the user in the container the same as on the host, using -u $(id -u):$(id -g) (in Windows this is not possible and this option can be omitted).
+However, the Annif image itself does not contain any vocabulary or training data. A directory containing these can be bind mounted from the host file system to the container using the syntax 
+docker run -v /absolute_path/on/host:/path/in/container 
 
 With the bind-mount and user-setting options the command to run bash in a container with Annif looks like this:
 
@@ -27,7 +26,8 @@ docker run \
 Here the annif-projects/ directory is assumed to exist in home directory on host (and it is mounted with the same name on the root of the container filesystem). From here on the post-installation steps for using Annif in Getting Started can be followed.
 
 # Next a VM with ubuntu desktop in digital ocean
-followed the following instructions [How can i create a VM with ubuntu desktop in digital ocean?](https://www.digitalocean.com/community/questions/how-can-i-create-a-vm-with-ubuntu-desktop-in-digital-ocean) this was very helpful then I could use the desktop tools.
+followed the following instructions [How can i create a VM with ubuntu desktop in digital ocean?](https://www.digitalocean.com/community/questions/how-can-i-create-a-vm-with-ubuntu-desktop-in-digital-ocean) this was very helpful then I could use the desktop tools. 
+See also tutorial on [2.1. VirtualBox install ](https://www.youtube.com/watch?v=l1rtJ6AO0P0&list=PLa9kvrI3VLf5K-bjvVDaIWMi5CACGjPUM&index=2) which demonstrates using the desktop to create files using the editor. 
 
 # Remote desktop to login to server to create projects.cfg
 Windows 10, used remote desktop connection and completed filled in ip and password.
